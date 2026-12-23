@@ -1,6 +1,6 @@
 //
 //  main.cpp
-//  rleduce
+//  rezinator
 //
 //  Created by Andrew Simmonds on 19/05/21.
 //
@@ -115,7 +115,7 @@ int64_t processRle(std::shared_ptr<rsrc::resource> resource) {
     reader.move(4);
     auto frames = reader.read_short();
     reader.move(6);
-    
+
     rleop opcode;
     int32_t op;
     int32_t count;
@@ -153,7 +153,7 @@ int64_t processRle(std::shared_ptr<rsrc::resource> resource) {
             }
         }
     }
-    
+
     auto writer = data::writer();
     writer.write_short(width);
     auto newHeight = height - (trim * 2);
@@ -187,7 +187,7 @@ int64_t processRle(std::shared_ptr<rsrc::resource> resource) {
             }
         }
     }
-    
+
     auto size = resource->data()->size();
     auto data = writer.data();
     auto diff = size - data->size();
@@ -426,7 +426,7 @@ bool processFile(std::filesystem::path path, std::filesystem::path outpath) {
         std::cerr << filename << ": " << e.what() << std::endl;
         return false;
     }
-    
+
     std::cout << "Processing " << filename << "..." << std::endl;
     // Don't rewrite file if nothing changed and outpath not provided
     bool writeFile = !outpath.empty();
@@ -449,7 +449,7 @@ bool processFile(std::filesystem::path path, std::filesystem::path outpath) {
         std::cout << "No changes written." << std::endl;
         return false;
     }
-    
+
     auto format = options.forceFormat ? options.format : file.current_format();
     if (outpath.empty()) {
         outpath = path;
@@ -472,25 +472,25 @@ bool processFile(std::filesystem::path path, std::filesystem::path outpath) {
 }
 
 void printUsage() {
-    std::cerr << "Usage: rleduce [options] file ..." << std::endl;
-    std::cerr << "  -c --condense       optimize rlëDs (default if no options specified)" << std::endl;
+    std::cerr << "Usage: rezinator [options] file ..." << std::endl;
+    std::cerr << "  --rez               force output in .rez format (default if no options specified)" << std::endl;
+    std::cerr << "  --ndat              force output in .ndat format" << std::endl;
+    std::cerr << "  -r --rleds          optimize rlëDs" << std::endl;
     std::cerr << "  -p --picts          normalize PICTs by rewriting them in a standard format" << std::endl;
-    std::cerr << "  -r --reduce         reduce PICT depth to 16-bit (smaller output)" << std::endl;
+    std::cerr << "  -s --16-bit         reduce PICT depth to 16-bit (smaller output)" << std::endl;
     std::cerr << "  -e --encode         encode rlëDs from spïns/shäns with PICTs" << std::endl;
-    std::cerr << "  -n --no-dither      don't dither when reducing to 16-bit (applies to -r and -e)" << std::endl;
+    std::cerr << "  -n --no-dither      don't dither when reducing to 16-bit (applies to -s and -e)" << std::endl;
     std::cerr << "  -t --trim           allow rlëD frame height trimming (not recommended)" << std::endl;
     std::cerr << "  -o --output <path>  set output file/directory" << std::endl;
     std::cerr << "  -v --verbose        enable verbose output" << std::endl;
-    std::cerr << "  --rez               force output in .rez format" << std::endl;
-    std::cerr << "  --ndat              force output in .ndat format" << std::endl;
 }
 
 void processOption(std::string arg) {
-    if (arg == "c" || arg == "--condense") {
+    if (arg == "r" || arg == "--rleds") {
         options.condense = true;
     } else if (arg == "p" || arg == "--picts") {
         options.picts = true;
-    } else if (arg == "r" || arg == "--reduce") {
+    } else if (arg == "s" || arg == "--16-bit") {
         options.picts = true;
         options.reduce = true;
     } else if (arg == "e" || arg == "--encode") {
@@ -517,7 +517,7 @@ void processOption(std::string arg) {
 
 int main(int argc, const char * argv[]) {
     if (argc < 2) {
-        std::cerr << "Optimize the size of rlëD and PICT resources in resource files." << std::endl;
+        std::cerr << "Optimize the size of EV Nova plug-in files." << std::endl;
         printUsage();
         return 1;
     }
@@ -561,7 +561,8 @@ int main(int argc, const char * argv[]) {
         return 1;
     }
     if (!hasOptions) {
-        options.condense = true;
+        options.forceFormat = true;
+        options.format = rsrc::file::rez;
     }
 
     auto ext = options.format == rsrc::file::classic ? "ndat" : "rez";

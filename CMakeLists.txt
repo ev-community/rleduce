@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.10)
 
-project(rleduce)
+project(rezinator)
 
 set(CMAKE_CXX_STANDARD 17)
 
@@ -12,11 +12,11 @@ endif()
 
 add_subdirectory(Graphite EXCLUDE_FROM_ALL)
 
-add_executable(rleduce src/main.cpp)
+add_executable(rezinator src/main.cpp)
 
-target_link_libraries(rleduce Graphite)
+target_link_libraries(rezinator Graphite)
 
-target_include_directories(rleduce PUBLIC Graphite)
+target_include_directories(rezinator PUBLIC Graphite)
 
 set_property(TARGET ${PROJECT_NAME}
   PROPERTY

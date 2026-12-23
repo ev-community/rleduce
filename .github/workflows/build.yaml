@@ -23,7 +23,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.os }}
-          path: build/rleduce
+          path: build/rezinator
           if-no-files-found: error
   windows-build:
     runs-on: windows-latest
@@ -66,5 +66,5 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows-latest
-          path: build/rleduce.exe
+          path: build/rezinator.exe
           if-no-files-found: error
