@@ -1,9 +1,5 @@
 .DS_Store
 
-# Xcode user data
-*.xcworkspace/
-xcuserdata/
-
 # Cmake files
 CMakeCache.txt
 CMakeFiles
