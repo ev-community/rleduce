@@ -1,6 +1,6 @@
 # rezinator
 
-```sh
+```
 Optimize the size of EV Nova plug-in files.
 Usage: rezinator [options] file ...
   --rez               force output in .rez format (default if no options specified)
